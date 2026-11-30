@@ -160,7 +160,7 @@ export const projects: Project[] = [
     tech: ['Astro', 'TypeScript'],
     links: [{ label: 'Visit', href: 'https://jackieblog.vercel.app' }],
     tone: 'paper',
-    cover: { mock: 'blog', alt: 'Blog post page with a syntax-highlighted code block and a Built with Astro badge' },
+    cover: { mock: 'blog', alt: 'Screenshot of a post on the blog: YOLOv8 CAPTCHA recognition, from motivation to results' },
   },
 ];
 
