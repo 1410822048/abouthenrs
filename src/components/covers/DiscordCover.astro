@@ -1,0 +1,79 @@
+---
+// Discord chat mock of the to-do bot. Strings are the bot's real UI copy (dc-schedule-split/src/ui.ts);
+// the list items are the bot's own placeholder examples.
+interface Props { alt: string }
+const { alt } = Astro.props;
+const items = [
+  ['☑️', '確認護照效期'],
+  ['☑️', '下載電子機票'],
+  ['⬜', '投保旅遊保險'],
+  ['⬜', '購買網卡'],
+];
+---
+
+<div class="mock dc" role="img" aria-label={alt} lang="zh-Hant-TW">
+  <div class="dc-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>
+    <span># 一般</span>
+  </div>
+  <p class="dc-used"><b>Jackie</b> 使用了 <span>/待辦 查看</span></p>
+  <div class="dc-msg">
+    <span class="dc-avatar" aria-hidden="true">✓</span>
+    <div class="dc-body">
+      <p class="dc-name">待辦與分帳 <span>APP</span></p>
+      <p class="dc-content">清單 ID：k3f9 · 全組共用 · 第 1/10 頁 · 版本 4</p>
+      <div class="dc-embed">
+        <p class="dc-title">出發前準備</p>
+        {items.map(([box, text]) => (
+          <p class="dc-item">{box} {text}<span>建立：@Jackie · 最後操作：@Jackie</span></p>
+        ))}
+        <p class="dc-foot">每頁 10 項；執行「/待辦 查看」並設定「頁數」切換。</p>
+      </div>
+      <div class="dc-buttons">
+        <span class="primary">新增項目（可多行）</span>
+        <span>勾選／取消完成</span>
+        <span>重新整理</span>
+      </div>
+      <div class="dc-select">選一項修改文字、設定提醒或刪除…</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .dc {
+    --bg: #313338; --embed: #2b2d31; --text: #dbdee1; --muted: #949ba4; --blurple: #5865f2;
+    background: var(--bg); color: var(--text);
+    font-family: 'gg sans', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  }
+  .dc-head {
+    display: flex; align-items: center; gap: .6em; padding: .8em 1.2em;
+    border-bottom: 1px solid #1f2023; font-weight: 600; color: #f2f3f5;
+  }
+  .dc-head svg { width: 1.5em; height: 1.5em; fill: var(--blurple); }
+  .dc-used { padding: 1em 1.2em 0 4.4em; color: var(--muted); font-size: .85em; }
+  .dc-used b { color: var(--text); font-weight: 500; }
+  .dc-used span { color: #c9cdfb; background: rgb(88 101 242 / .3); padding: 0 .3em; border-radius: 3px; }
+  .dc-msg { display: grid; grid-template-columns: 2.6em 1fr; gap: .9em; padding: .4em 1.2em; }
+  .dc-avatar {
+    width: 2.6em; height: 2.6em; border-radius: 50%; display: grid; place-items: center;
+    background: var(--blurple); color: #fff; font-weight: 700;
+  }
+  .dc-name { font-weight: 600; color: #f2f3f5; }
+  .dc-name span { font-size: .65em; background: var(--blurple); color: #fff; padding: .1em .4em; border-radius: 3px; vertical-align: .15em; }
+  .dc-content { margin-top: .2em; }
+  .dc-embed {
+    margin-top: .5em; padding: .8em 1em; max-width: 30em;
+    background: var(--embed); border-left: 4px solid var(--blurple); border-radius: 4px;
+    display: grid; gap: .55em;
+  }
+  .dc-title { font-weight: 700; color: #f2f3f5; }
+  .dc-item span { display: block; color: var(--muted); font-size: .82em; }
+  .dc-foot { color: var(--muted); font-size: .78em; }
+  .dc-buttons { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .7em; }
+  .dc-buttons span { padding: .45em 1em; border-radius: 4px; background: #4e5058; color: #fff; font-size: .88em; }
+  .dc-buttons .primary { background: var(--blurple); }
+  .dc-select {
+    margin-top: .6em; max-width: 30em; padding: .6em .9em; border-radius: 4px;
+    background: #1e1f22; color: var(--muted); font-size: .88em;
+  }
+</style>

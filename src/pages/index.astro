@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import '@fontsource-variable/lexend';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '../styles/global.css';
 import photo from '../assets/jackie.webp';
+import DiscordCover from '../components/covers/DiscordCover.astro';
+import VaultCover from '../components/covers/VaultCover.astro';
+import BlogCover from '../components/covers/BlogCover.astro';
 import {
   profile, experience, skills, projects, education, awards, certificates, languages,
 } from '../data/profile';
@@ -10,19 +13,23 @@ import {
 const title = `${profile.name} (${profile.nameZh}) · ${profile.role}`;
 const description = profile.tagline;
 const ogImage = new URL('/og.png', Astro.site).href;
+const mocks = { discord: DiscordCover, vault: VaultCover, blog: BlogCover };
 const nav = [
   ['About', '#about'],
-  ['Experience', '#experience'],
-  ['Skills', '#skills'],
+  ['Work', '#work'],
   ['Projects', '#projects'],
+  ['Contact', '#contact'],
 ];
+// Words of the about text, so each can light up in turn as it scrolls through.
+const aboutWords = profile.about.map((p) => p.split(' '));
+const wordCount = aboutWords.flat().length;
+let w = 0;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={Astro.site} />
@@ -36,7 +43,7 @@ const nav = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${profile.name} — ${profile.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#66afef" />
+    <meta name="theme-color" content="#f2f5fa" />
     <meta name="generator" content={Astro.generator} />
     <!-- Hide intro elements only when the motion script will reveal them; the timeout is a safety net if JS fails. -->
     <script is:inline>
@@ -49,152 +56,165 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="progress" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <a class="logo" href="#top">
-        <span class="logo-mark" aria-hidden="true">H</span>{profile.handle}
-      </a>
+    <header class="bar">
+      <a class="bar-name" href="#top">{profile.name} <span lang="zh-Hant-TW">{profile.nameZh}</span></a>
       <nav aria-label="Sections">
-        <ul>
-          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-        </ul>
+        <ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
       </nav>
-      <a class="btn btn-small magnetic" href="#contact">Contact</a>
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="hero-text">
-          <p class="eyebrow" data-intro>Hi there, I'm</p>
-          <h1 id="hero-title">
-            <span class="visually-hidden">{profile.name}</span>
-            <span class="hero-name" data-split aria-hidden="true">{profile.name}</span>
-            <span class="hero-zh" data-intro lang="zh-Hant-TW">{profile.nameZh}</span>
-          </h1>
-          <p class="hero-role" data-intro><span class="dot" aria-hidden="true"></span>{profile.role}</p>
-          <p class="hero-tagline" data-intro>{profile.tagline}</p>
-          <div class="hero-cta" data-intro>
-            <a class="btn btn-primary magnetic" href="#projects">View my work</a>
-            <a class="btn btn-ghost magnetic" href="#contact">Get in touch</a>
-          </div>
+      <section class="hero" id="top" aria-labelledby="hero-name">
+        <div class="hero-intro" data-intro>
+          <p class="hero-statement">{profile.tagline}</p>
+          <p class="hero-links">
+            <a href="#projects">See projects</a>
+            <a href={`mailto:${profile.email}`}>Email me</a>
+          </p>
         </div>
-        <div class="hero-photo" data-photo>
+        <figure class="portrait" data-photo>
           <Image
             src={photo}
-            alt={`Photo of ${profile.name}`}
-            widths={[360, 560, 840]}
-            sizes="(min-width: 960px) 420px, 70vw"
+            alt={`Portrait of ${profile.name}`}
+            widths={[320, 480, 720]}
+            sizes="(min-width: 900px) 26vw, 56vw"
             loading="eager"
             fetchpriority="high"
           />
-        </div>
-        <a class="scroll-hint" href="#about" aria-label="Scroll to About" data-intro><span></span></a>
+        </figure>
+        <p class="zh-name" lang="zh-Hant-TW" aria-hidden="true" data-intro>{profile.nameZh}</p>
+        <h1 class="name" id="hero-name">
+          <span class="visually-hidden">{profile.name}, {profile.role}</span>
+          <span class="name-word" aria-hidden="true" data-split>{profile.name}</span>
+        </h1>
       </section>
 
-      <section id="about" class="section" aria-labelledby="about-title">
-        <h2 id="about-title" class="section-title reveal"><span>01</span>About</h2>
-        <div class="about-body">
-          {profile.about.map((p, i) => <p class="reveal" style={`--i:${i}`}>{p}</p>)}
+      <section class="block manifesto" id="about" aria-labelledby="about-title">
+        <h2 class="label" id="about-title">About</h2>
+        <div class="about-text" style={`--n:${wordCount}`}>
+          {aboutWords.map((words) => (
+            <p>{words.map((word) => <span class="w" style={`--i:${w++}`}>{word} </span>)}</p>
+          ))}
         </div>
       </section>
 
-      <section id="experience" class="section" aria-labelledby="exp-title">
-        <h2 id="exp-title" class="section-title reveal"><span>02</span>Experience</h2>
-        {experience.map((job) => (
-          <article class="job">
-            <header class="job-head reveal">
-              <p class="job-period">{job.period}</p>
+      {experience.map((job) => (
+        <section class="work" id="work" aria-labelledby="work-title">
+          <div class="block">
+            <h2 class="label" id="work-title">Work</h2>
+            <header class="block-body job-head">
               <h3>{job.title}</h3>
               <p class="job-company">
                 {job.company}
                 <span lang="zh-Hant-TW">{job.companyZh}</span>
               </p>
+              <p class="job-period">{job.period}</p>
             </header>
-            <ol class="timeline">
-              {job.items.map((item, i) => (
-                <li class="reveal" style={`--i:${i % 2}`}>
-                  <h4>{item.name}</h4>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ol>
-          </article>
-        ))}
+          </div>
+          <!-- The stack, literally: each layer is a sheet that slides over the one above it. -->
+          <ol class="stack">
+            {job.layers.map((l, i) => (
+              <li class={`slab tone-${['sky', 'peri', 'blush'][i]}`} style={`--i:${i}`}>
+                <h4 class="slab-tab"><span>{i + 1}/{job.layers.length}</span>{l.layer}</h4>
+                <ul class="slab-items">
+                  {l.items.map((item) => (
+                    <li>
+                      <h5>{item.name}</h5>
+                      <p>{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p class="slab-word" aria-hidden="true">{l.layer}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <section class="block" id="projects" aria-labelledby="projects-title">
+        <h2 class="label" id="projects-title">Projects</h2>
+        <ul class="block-body showcase">
+          {projects.map((p) => (
+            <li class={`case tone-${p.tone}`}>
+              <div class={`case-cover ${'image' in p.cover ? `fit-${p.cover.fit}` : 'has-mock'}`}>
+                {'image' in p.cover ? (
+                  <Image
+                    src={p.cover.image}
+                    alt={p.cover.alt}
+                    widths={p.cover.fit === 'phone' ? [280, 420] : [480, 800, 1200]}
+                    sizes={p.cover.fit === 'phone' ? '(min-width: 900px) 15vw, 40vw' : '(min-width: 900px) 40vw, 100vw'}
+                  />
+                ) : (
+                  (() => { const Mock = mocks[p.cover.mock]; return <Mock alt={p.cover.alt} />; })()
+                )}
+              </div>
+              <div class="case-meta">
+                <h3>{p.name}</h3>
+                {p.year && <span>{p.year}</span>}
+              </div>
+              <p class="case-text">{p.text}</p>
+              <p class="case-tech">{p.tech.join(', ')}</p>
+              <p class="case-links">
+                {p.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener">
+                    {l.label}<span class="visually-hidden"> for {p.name} (opens in a new tab)</span>
+                  </a>
+                ))}
+                {p.note && <span>{p.note}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section id="skills" class="section" aria-labelledby="skills-title">
-        <h2 id="skills-title" class="section-title reveal"><span>03</span>Skills</h2>
-        <div class="skills-grid">
-          {skills.map((s, i) => (
-            <div class="skill-card reveal" style={`--i:${i % 3}`}>
-              <h3>{s.group}</h3>
-              <ul class="chips">{s.items.map((t) => <li>{t}</li>)}</ul>
+      <section class="block" id="skills" aria-labelledby="skills-title">
+        <h2 class="label" id="skills-title">Skills</h2>
+        <dl class="block-body skills">
+          {skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(', ')}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
-      <section id="projects" class="section" aria-labelledby="projects-title">
-        <h2 id="projects-title" class="section-title reveal"><span>04</span>Projects</h2>
-        <div class="projects-grid">
-          {projects.map((p, i) => (
-            <article class="project reveal" style={`--i:${i % 2}`}>
-              <div class="project-inner">
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-                <ul class="chips chips-small" aria-label="Tech stack">{p.tech.map((t) => <li>{t}</li>)}</ul>
-                <div class="project-links">
-                  {p.links.map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener">
-                      {l.label}<span class="visually-hidden"> — {p.name} (opens in a new tab)</span>
-                      <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                  ))}
-                  {p.note && <span class="project-note">{p.note}</span>}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="background" class="section" aria-labelledby="bg-title">
-        <h2 id="bg-title" class="section-title reveal"><span>05</span>Education &amp; Awards</h2>
-        <div class="bg-grid">
-          <div class="bg-card reveal">
+      <section class="block" id="background" aria-labelledby="bg-title">
+        <h2 class="label" id="bg-title">Background</h2>
+        <div class="block-body background">
+          <div>
             <h3>Education</h3>
             {education.map((e) => (
-              <p><strong>{e.degree}</strong><br />{e.school}<br /><span class="muted" lang="zh-Hant-TW">{e.schoolZh}</span></p>
+              <p>{e.degree}<br />{e.school}<br /><span lang="zh-Hant-TW">{e.schoolZh}</span></p>
             ))}
-            <h3>Languages</h3>
-            <ul class="plain">{languages.map((l) => <li><strong>{l.name}</strong> — {l.level}</li>)}</ul>
           </div>
-          <div class="bg-card reveal" style="--i:1">
+          <div>
             <h3>Awards</h3>
-            <ul class="plain">{awards.map((a) => <li>{a}</li>)}</ul>
+            <ul>{awards.map((a) => <li>{a}</li>)}</ul>
             <h3>Certificates</h3>
-            <ul class="plain">{certificates.map((c) => <li>{c.name} <span class="muted">({c.year})</span></li>)}</ul>
+            <ul>{certificates.map((c) => <li>{c.name}, {c.year}</li>)}</ul>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <ul>{languages.map((l) => <li>{l.name}: {l.level}</li>)}</ul>
           </div>
         </div>
       </section>
+    </main>
 
-      <section id="contact" class="section contact" aria-labelledby="contact-title">
-        <h2 id="contact-title" class="section-title reveal"><span>06</span>Contact</h2>
-        <p class="contact-lead reveal">Have a role or a project in mind? My inbox is open.</p>
-        <a class="contact-email reveal magnetic" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <ul class="contact-links reveal">
+    <footer class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="label" id="contact-title">Contact</h2>
+      <div class="contact-body">
+        <p>For roles and projects, email me.</p>
+        <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul class="contact-links">
           <li><a href={profile.links.github} target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
           <li><a href={profile.links.discord} target="_blank" rel="noopener">Discord<span class="visually-hidden"> (opens in a new tab)</span></a></li>
           <li><a href={profile.links.blog} target="_blank" rel="noopener">Blog<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         </ul>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} {profile.name} · {profile.handle}</p>
-      <a href="#top">Back to top ↑</a>
+      </div>
+      <p class="colophon">© {new Date().getFullYear()} {profile.name} ({profile.handle})</p>
     </footer>
 
     <script>
