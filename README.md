@@ -1,6 +1,6 @@
 # abouthenrs
 
-Personal profile site — https://abouthenrs.pages.dev
+Personal profile site — https://jackie-home.cc
 
 Astro, static output. No backend, CMS or tracking.
 
