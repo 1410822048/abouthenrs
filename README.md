@@ -1,6 +1,6 @@
 # abouthenrs
 
-Personal profile site — https://abouthenrs.netlify.app
+Personal profile site — https://abouthenrs.pages.dev
 
 Astro, static output. No backend, CMS or tracking.
 
@@ -31,4 +31,4 @@ Cool paper (#f2f5fa) and deep ink (#0d1b2e); the blog's sky / periwinkle / blush
 
 ## Deploy
 
-Netlify builds from this repo using `netlify.toml` (`npm run build` → `dist`).
+Cloudflare Pages builds from this repo: build command `npm run build`, output directory `dist`. Node version comes from `.node-version`; cache headers from `public/_headers`.
